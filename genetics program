@@ -1,124 +1,139 @@
 #include <iostream>
 using namespace std;
 
-//declare functions
-void intro();
-void inputs (int& mum,int& dad,int& rerun);
-void output (int& dad,int& mum);
-void loop (int& rerun);
+// Function declarations
+void intro(); // displays intro (currently empty)
+void inputs (int& mum,int& dad,int& rerun); // gets user input
+void output (int& dad,int& mum); // displays results
+void loop (int& rerun); // asks to rerun program
+
 int main() {
 
+    int mum, dad, rerun;
+    rerun = 1; // start loop
 
-//functions
-
-	int mum, dad, rerun;
-	rerun = 1;
-	do {
-	    intro();
-	inputs (mum, dad, rerun);
-    output (dad, mum);
-    loop(rerun);
-    }while (rerun == 1);
+    do {
+        intro(); // show intro (nothing right now)
+        inputs (mum, dad, rerun); // get user inputs
+        output (dad, mum); // show Punnett square
+        loop(rerun); // ask if user wants to run again
+    } while (rerun == 1); // repeat if user enters 1
 }
-	
 
+// Intro function (currently empty)
 void intro() {
     
 }
-	void inputs (int& mum,int& dad,int& rerun){
-	cout << "Welcome to the color blind tester, Please enter if the mother is color blind type 1,if carrier type 2, or if not color blind type 3\n";
-	cin >> mum;
-	cout << "Please enter if the father is color blind type 1 and if not color blind type 2 \n";
-	cin >> dad;
-	}
-void output (int& dad,int& mum) {
-	if (dad == 2 && mum == 3) {
-			cout << "              X    |    Y  \n";
-			     cout << "     ___________________\n";
-			     cout << "     |        |        |\n";
-			     cout << "   X |   XX   |   XY   |\n";
-			     cout << "     |        |        |\n";
-			     cout << "     -------------------\n";
-			     cout << "     |        |        |\n";
-			     cout << "   X |   XX   |   XY   |\n";
-			     cout << "     |        |        |\n";
-			     cout << "     -------------------\n";
-			     cout << "        XX=50% XY=50%\n";
-		}
 
-		else if (dad == 1 && mum == 1) {
-				cout << "              Xb   |    Y  \n";
-				     cout << "     ___________________\n";
-				     cout << "     |        |        |\n";
-				     cout << "  Xb |  XbXb  |   XbY  |\n";
-				     cout << "     |        |        |\n";
-				     cout << "     -------------------\n";
-				     cout << "     |        |        |\n";
-				     cout << "  Xb |  XbXb  |   XbY  |\n";
-				     cout << "     |        |        |\n";
-				     cout << "     -------------------\n";
-				     cout << "        XbXb=50% XbY=50%\n";
-			}
-			else if (dad == 2 && mum == 1) {
-					cout << "              X    |    Y  \n";
-					     cout << "     ___________________ \n";
-					     cout << "     |        |        | \n";
-					     cout << "  Xb |  XbX   |   XbY  |\n";
-					     cout << "     |        |        |\n";
-					     cout << "     -------------------\n";
-					     cout << "     |        |        |\n";
-					     cout << "  Xb |  XbX   |   XbY  |\n";
-					     cout << "     |        |        |\n";
-					     cout << "     -------------------\n";
-					     cout << "        XbX=50% XbY=50%\n";
-				}
-				else if (dad ==  1 && mum == 3) {
-						cout << "              Xb   |    Y  \n";
-						     cout << "     ___________________ \n";
-						     cout << "     |        |        | \n";
-						     cout << "   X |   XbX  |   XY   |\n";
-						     cout << "     |        |        |\n";
-						     cout << "     -------------------\n";
-						     cout << "     |        |        |\n";
-						     cout << "   X |   XbX  |   XY   |\n";
-						     cout << "     |        |        |\n";
-						     cout << "     -------------------\n";
-						     cout << "        XbX=50% XY=50%\n";
-					}
-					else if (dad ==  1 && mum == 2) {
-							cout << "              Xb   |    Y  \n";
-							     cout << "     ___________________ \n";
-							     cout << "     |        |        |\n";
-							     cout << "  Xb |  XbXb  |  XbY   |\n";
-							     cout << "     |        |        |\n";
-							     cout << "     -------------------\n";
-							     cout << "     |        |        |\n";
-							     cout << "   X |   XbX  |   XY   |\n";
-							     cout << "     |        |        |\n";
-							     cout << "     -------------------\n";
-							     cout << " XbX=25% XY=25% XbXb=25% XbY=25%\n";
-						}
-						else if (dad == 2 && mum == 2) {
-								cout << "               X   |    Y  \n";
-								     cout << "     ___________________ \n";
-								     cout << "     |        |        | \n";
-								     cout << "  Xb |   XbX  |  XbY   |\n";
-								     cout << "     |        |        |\n";
-								     cout << "     -------------------\n";
-								     cout << "     |        |        |\n";
-								     cout << "   X |   XX   |   XY   |\n";
-								     cout << "     |        |        |\n";
-								     cout << "     -------------------\n";
-								     cout << " XbX=25% XY=25% XX=25% XbY=25%\n";
-							} 
+// Get input from user
+void inputs (int& mum,int& dad,int& rerun){
+    cout << "Welcome to the color blind tester, Please enter if the mother is color blind type 1,if carrier type 2, or if not color blind type 3\n";
+    cin >> mum;
+
+    cout << "Please enter if the father is color blind type 1 and if not color blind type 2 \n";
+    cin >> dad;
 }
+
+// Display results based on inputs
+void output (int& dad,int& mum) {
+
+    // Father normal (2), mother normal (3)
+    if (dad == 2 && mum == 3) {
+        // Shows 50% XX and 50% XY
+        cout << "              X    |    Y  \n";
+        cout << "     ___________________\n";
+        cout << "     |        |        |\n";
+        cout << "   X |   XX   |   XY   |\n";
+        cout << "     |        |        |\n";
+        cout << "     -------------------\n";
+        cout << "     |        |        |\n";
+        cout << "   X |   XX   |   XY   |\n";
+        cout << "     |        |        |\n";
+        cout << "     -------------------\n";
+        cout << "        XX=50% XY=50%\n";
+    }
+
+    // Both parents color blind
+    else if (dad == 1 && mum == 1) {
+        cout << "              Xb   |    Y  \n";
+        cout << "     ___________________\n";
+        cout << "     |        |        |\n";
+        cout << "  Xb |  XbXb  |   XbY  |\n";
+        cout << "     |        |        |\n";
+        cout << "     -------------------\n";
+        cout << "     |        |        |\n";
+        cout << "  Xb |  XbXb  |   XbY  |\n";
+        cout << "     |        |        |\n";
+        cout << "     -------------------\n";
+        cout << "        XbXb=50% XbY=50%\n";
+    }
+
+    // Father normal, mother color blind
+    else if (dad == 2 && mum == 1) {
+        cout << "              X    |    Y  \n";
+        cout << "     ___________________ \n";
+        cout << "     |        |        | \n";
+        cout << "  Xb |  XbX   |   XbY  |\n";
+        cout << "     |        |        |\n";
+        cout << "     -------------------\n";
+        cout << "     |        |        |\n";
+        cout << "  Xb |  XbX   |   XbY  |\n";
+        cout << "     |        |        |\n";
+        cout << "     -------------------\n";
+        cout << "        XbX=50% XbY=50%\n";
+    }
+
+    // Father color blind, mother normal
+    else if (dad == 1 && mum == 3) {
+        cout << "              Xb   |    Y  \n";
+        cout << "     ___________________ \n";
+        cout << "     |        |        | \n";
+        cout << "   X |   XbX  |   XY   |\n";
+        cout << "     |        |        |\n";
+        cout << "     -------------------\n";
+        cout << "     |        |        |\n";
+        cout << "   X |   XbX  |   XY   |\n";
+        cout << "     |        |        |\n";
+        cout << "     -------------------\n";
+        cout << "        XbX=50% XY=50%\n";
+    }
+
+    // Father color blind, mother carrier
+    else if (dad == 1 && mum == 2) {
+        cout << "              Xb   |    Y  \n";
+        cout << "     ___________________ \n";
+        cout << "     |        |        |\n";
+        cout << "  Xb |  XbXb  |  XbY   |\n";
+        cout << "     |        |        |\n";
+        cout << "     -------------------\n";
+        cout << "     |        |        |\n";
+        cout << "   X |   XbX  |   XY   |\n";
+        cout << "     |        |        |\n";
+        cout << "     -------------------\n";
+        cout << " XbX=25% XY=25% XbXb=25% XbY=25%\n";
+    }
+
+    // Father normal, mother carrier
+    else if (dad == 2 && mum == 2) {
+        cout << "               X   |    Y  \n";
+        cout << "     ___________________ \n";
+        cout << "     |        |        | \n";
+        cout << "  Xb |   XbX  |  XbY   |\n";
+        cout << "     |        |        |\n";
+        cout << "     -------------------\n";
+        cout << "     |        |        |\n";
+        cout << "   X |   XX   |   XY   |\n";
+        cout << "     |        |        |\n";
+        cout << "     -------------------\n";
+        cout << " XbX=25% XY=25% XX=25% XbY=25%\n";
+    } 
+}
+
+// Ask user if they want to run again
 void loop(int& rerun)
 {
-    cout << "If you want this code to run agin type 1 if you want it to end type 2\n";
+    cout << "If you want this code to run again type 1, if you want it to end type 2\n";
     cin >> rerun;
-    if (rerun == 1) {
-    }else{
-    }
-    
 
+    // Loop continues if user enters 1
 }
