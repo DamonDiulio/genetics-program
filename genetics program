@@ -51,7 +51,7 @@ void output (int& dad,int& mum) {
         cout << "     |        |        |\n";
         cout << "     -------------------\n";
         cout << "        XX=50% XY=50%\n";
-cout << "50% not colorblind male 50% not colorblind female";
+cout << "50% not colorblind male 50% not colorblind female\n";
     }
 
     // Both parents color blind
@@ -67,7 +67,7 @@ cout << "50% not colorblind male 50% not colorblind female";
         cout << "     |        |        |\n";
         cout << "     -------------------\n";
         cout << "        XbXb=50% XbY=50%\n";
-cout << "50% colorblind male 50% colorblind female";
+cout << "50% colorblind male 50% colorblind female\n";
     }
 
     // Father normal, mother color blind
@@ -83,7 +83,7 @@ cout << "50% colorblind male 50% colorblind female";
         cout << "     |        |        |\n";
         cout << "     -------------------\n";
         cout << "        XbX=50% XbY=50%\n";
-cout << " 50% colorblinde male 50% carrier female";
+cout << " 50% colorblinde male 50% carrier female\n";
     }
 
     // Father color blind, mother normal
@@ -99,7 +99,7 @@ cout << " 50% colorblinde male 50% carrier female";
         cout << "     |        |        |\n";
         cout << "     -------------------\n";
         cout << "        XbX=50% XY=50%\n";
-cout << " 50% not colorblind male 50% carrier female";
+cout << " 50% not colorblind male 50% carrier female\n";
     }
 
     // Father color blind, mother carrier
@@ -115,7 +115,7 @@ cout << " 50% not colorblind male 50% carrier female";
         cout << "     |        |        |\n";
         cout << "     -------------------\n";
         cout << " XbX=25% XY=25% XbXb=25% XbY=25%\n";
-cout << " 25% carrier female 25% not colorblind male 25% colorblind female 25% colorblind male";
+cout << " 25% carrier female 25% not colorblind male 25% colorblind female 25% colorblind male\n";
     }
 
     // Father normal, mother carrier
@@ -131,7 +131,7 @@ cout << " 25% carrier female 25% not colorblind male 25% colorblind female 25% c
         cout << "     |        |        |\n";
         cout << "     -------------------\n";
         cout << " XbX=25% XY=25% XX=25% XbY=25%\n";
-cout << " 25% carrier female 25% not colorblind male 25% not colorblind female 25% colorblind male";
+cout << " 25% carrier female 25% not colorblind male 25% not colorblind female 25% colorblind male\n";
     } 
 }
 
